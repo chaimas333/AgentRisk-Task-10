@@ -1,0 +1,17 @@
+TABLE 1 : TOKENIZER
+
+OBJECTIVE: 
+Show the basic structure of the AgentRisk corpus after tokenization: how many tokens and types there are and how often each token occurs.
+
+TEST CASES: 
+train.jsonl, 568 trajectories, lowercased, with the regex tokenizer that keeps paths emails and URLs together. 
+Results: 406 583 tockens, 20 018 types, TTR 0.0492, about 716 tokens per example.
+
+OBSERVED PROBLEMS:
+- The most frequent tokens carry no content, Punctuation makes up 31% of all tokens. The template words "step, action, thought" appear in every example.
+
+- Markdown tables are split into single characters : "---" never exists as one token.
+
+- Identifiers inflate the vocabulary. 1 598 types are longer than 25 characters, e.g "a.watson@post.tillmail.example" and links are kept whole (297 email and 172 URL tokens) but 6 518 types (32.6%) occur only once.
+
+RESEARCH OBSERVATION : the TTR of 0.049 is low because the corpus is large and highly templated. Only 22 types occur in all 568 examples, so the raw counts mpstly describe the template, not the risk. That's why tables 2 and 3 use real words only.

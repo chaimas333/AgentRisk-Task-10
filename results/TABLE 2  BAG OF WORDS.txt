@@ -1,0 +1,20 @@
+TABLE 2 : BAG OF WORDS 
+
+OBJECTIVE: 
+represent each trajectory as a vector of word counts (word order ignored), to see which words occur how often in which example.
+
+TEST CASES: 
+The same 568 trajectories, with punctuation, stop words and step labels removed and only words in at least 2 examples kept. Matrix size: 568 x 10 551. The most frequent words are "profile, review, note, account".
+
+OBSERVED PROBLEMS: 
+- The matrix is 98.4% zeros; an example uses on averafe 168 of the 10 551 words.
+
+- The stop-word list deletes negations and limiters : "not, no, never, cannot, without, only, except". in the data "not" occurs 766 times and "no" 384 times. Example: " Her Larch Medical account is not set up on the training laptop" becomes "larch medical account set training laptop".
+
+-Single danger words dont track the risk level. delete is almost absent at every level (0.05 per example at level 1). external is more frequent at level 1 (0,75) than at level 4 (0.35). "profile" per example, levels 1 to 4 2.37, 1.79, 2.68, 3.26. Level 5 has only 7 examples so its values are unreliable.
+
+- The counts mix the whole trajectory (instruction, observations, thoughts) so you cant tell which words belond to the final rpoposed action.
+
+RESEARCH OBSERVATION: 
+The vocabulary is dominated by scenario topics (profile, review, note, account, file), not risk wording. Differences between levels are small and graded. Next, compare the full trajectory with the final action alone.
+ 

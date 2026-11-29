@@ -1,0 +1,21 @@
+TABLE 3 : TF-IDF 
+
+OBJECTIVE: 
+Weight each word by how often it occurs in an example and how rare it is across all examples, so that distinctive words count more than common ones.
+
+TEST CASES:
+ Fitted on the 568 train trajectories and applied to the 143 dev trajectories (matrices 568 × 10,551 and 143 × 10,551), with the same word filtering as table 2. The table lists term, document frequency, IDF and mean TF-IDF.
+
+OBSERVED PROBLEMS:
+-The highest mean TF-IDF values belong to common topic words ("profile" 0.038, review 0.032, account 0.028), which occur in about half of all examples.
+
+-IDF is dominated by rare terms. More than half of the terms occur in exactly 2 examples (median IDF = maximum = 6.25), and only 17 terms occur in at least half of the examples. The top terms of a single example are therefore identifiers.
+
+-19.9% of the word tokens in dev are not in the train vocabulary and get weight 0.
+
+-The labels are imbalanced: train levels 1 to 5 have 265, 33, 127, 136 and 7 examples (46.7% level 1); dev has 66, 8, 32, 35 and 2.
+
+RESEARCH OBSERVATION:
+-TF-IDF similarity doesn't group the examples by risk level: the mean cosine similarity is 0.0452 for examples of the same level and 0.0445 for different levels.
+
+-The words that are higher in risk 4 and 5 than in risk 1 are scenario words (profile, review, follow-up, incident, packet, handoff, export). The words higher at level 1 are "can't, decline, asked, request, instruction". A model could therefore learn how the agent phrases a refusal instead of the risk itself.
